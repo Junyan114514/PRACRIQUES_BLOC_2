@@ -1,8 +1,6 @@
 import math
-
-def menu():
-     while True:
-        print("\nCALCULADORA")
+while True:
+        print("----CALCULADORA----")
         print("1. Suma")
         print("2. Resta")
         print("3. Multiplicacio")
@@ -16,53 +14,54 @@ def menu():
         opcio = input("Escriu que vol fer: ")
 
         if opcio == "1":
-             def suma():
-                 numero1 = (input("Primer número: "))
-                 numero2 = (input("Segon número: "))
+                print("----Suma----")
+                numero1 = (input("Primer número: "))
+                numero2 = (input("Segon número: "))
 
-                 numero1 = int(numero1)
-                 numero2 = int(numero2)  
-                 suma = numero1 + numero2
-                 print(suma)
+                numero1 = int(numero1)
+                numero2 = int(numero2)  
+                suma = numero1 + numero2
+                print("solucio:",suma)
 
-             suma()
+             
 
         elif opcio == "2":
-            def Resta():
+                print("----Resta----")
                 numero1 = (input("Primer número: "))
                 numero2 = (input("Segon número: "))
 
                 numero1 = int(numero1)
                 numero2 = int(numero2)
                 resta = numero1 - numero2
-                print(resta)
+                print("solucio:",resta)
 
-            Resta()
+            
         elif opcio == "3":
-            def Multiplicacio():
+                print("----Multiplicacio----")
                 numero1 = (input("Primer número: "))
                 numero2 = (input("Segon número: "))
 
                 numero1 = int(numero1)
                 numero2 = int(numero2)
                 multiplicacio = numero1 * numero2
-                print(multiplicacio)
+                print("solucio:",multiplicacio)
 
-            Multiplicacio()
+            
         elif opcio == "4":
-            def Divisio():
+                print("----Divisio----")
                 numero1 = (input("Primer número: "))
                 numero2 = (input("Segon número: "))
 
                 numero1 = int(numero1)
                 numero2 = int(numero2)
                 divisio = numero1 / numero2
-                print(divisio)
+                print("solucio:",divisio)
 
-            Divisio()
+            
         elif opcio == "5":
-            def equqcio_de_primer_grau():
+            
                 while True:
+                    print("----Equacions de primer grau----")
                     print("1. Ax + b = 0")
                     print("2. Ax + b = c")
                     print("3. Ax = b")
@@ -104,90 +103,104 @@ def menu():
 
                     elif opcio == "4":
                         break
-            equqcio_de_primer_grau()
+            
 
         elif opcio == "6":
-            def equacio_de_segona_grau():
+            
                 while True:
-                    print("1. Ax2 + bx + c = 0")
-                    print("2. Ax2 + bx = 0")
-                    print("3. Ax2 + c = 0")
+                    print("----Equacions de segon grau----")
+                    print("1. Ax2 + Bx + C = 0")
+                    print("2. Ax2 + Bx = 0")
+                    print("3. Ax2 + C = 0")
                     print("4. Tornar menu")
 
                     Opcio = input("Escriu que vol fer: ")
 
                     if Opcio == "1":             
-                         a = (input("Valor de a: "))
-                         b = (input("Valor de b: "))
-                         c = (input("Valor de c: "))
+                         A = (input("Valor de A: "))
+                         B= (input("Valor de B: "))
+                         C = (input("Valor de C: "))
 
-                         a = int(a)
-                         b = int(b)
-                         c = int(c)
-                         d = b * b - 4 * a * c
-                         if d < 0:
+                         A = int(A)
+                         B = int(B)
+                         C = int(C)
+                         D = B ** 2 - 4 * A * C
+                         if D < 0:
                              print("No hi ha solucions reals.")
-                         elif d == 0:
-                             x = -b / (2 * a)
+                             print("Solucions complexes:")
+                             real = -B / (2 * A)
+                             imagina = math.sqrt(-D) / (2 * A)
+                             print("x1 =", real, "+", imagina, "i")
+                             print("x2 =", real, "-", imagina, "i")
+                         elif D == 0:
+                             x = -B / (2 * A)
                              print("Una solucio:", x)
                          else:
-                             x1 = (-b + math.sqrt(d)) / (2 * a)
-                             x2 = (-b - math.sqrt(d)) / (2 * a)
+                             x1 = (-B + math.sqrt(D)) / (2 * A)
+                             x2 = (-B - math.sqrt(D)) / (2 * A)
                              print("Dues solucions:", x1, "i", x2)
                     elif Opcio == "2":
-                        a=(input("valor de a:"))
-                        b=(input("valor de b:"))
+                        A=(input("valor de A:"))
+                        B=(input("valor de B:"))
 
-                        a=int(a)
-                        b=int(b)
+                        A = int(A)
+                        B = int(B)
 
-                        Solucio1=0
-                        Solucio2=(-b / a)
-                        print("x1 =", Solucio1)
-                        print("x2 =", Solucio2)
-
+                        x1 = 0
+                        x2 = -B / A
+                        print("Dues solucions:", x1, "i", x2)
                     elif Opcio == "3":
-                        a=(input("valor de a:"))
-                        c=(input("valor de c:"))
+                        A=(input("valor de A:"))
+                        C=(input("valor de C:"))
 
-                        a=int(a)
-                        c=int(c)
+                        A = int(A)
+                        C = int(C)
+                        D = (- C) / A
+                        if D < 0:
+                            print("No hi ha solucions reals.")
+                            print("Solucions complexes:")
+                            real = 0
+                            imagina = math.sqrt(-D)
+                            print("x1 =", real, "+", imagina, "i")
+                            print("x2 =", real, "-", imagina, "i")
+                        else:
 
-                        Solucio1=math.sqrt(-c / a)
-                        Solucio2=-math.sqrt(-c / a)
-                        print("x1 =", Solucio1)
-                        print("x2 =", Solucio2)
-
+                            x1 = math.sqrt(D)
+                            x2 = -math.sqrt(D)
+                            print("x1 =", x1)
+                            print("x2 =", x2)
                     elif Opcio == "4":
                         break
-            equacio_de_segona_grau()
+            
         
         elif opcio == "7":
-            def Funcions():
+            
                 while True:
-                    print("1. f(x) = ax + b")
+                    print("----Funcions----")
+                    print("1. f(X) = Ax + B")
                     print("2. Tornar menu")
 
                     opcio = input("Escriu que vol fer: ")
 
                     if opcio == "1":
-                        a = (input("Valor de a: "))
-                        b = (input("Valor de b: "))
-                        x = (input("Valor de x: "))
+                        A = (input("Valor de A: "))
+                        B = (input("Valor de B: "))
+                        X = (input("Valor de X: "))
 
-                        a = int(a)
-                        b = int(b)
-                        x = int(x)
+                        A = int(A)
+                        B = int(B)
+                        X = int(X)
+                        resultat = A * X + B
 
-                        resultat = a * x + b
                         print("f(x) =", resultat)
 
                     elif opcio == "2":
                         break
-            Funcions()
+            
         elif opcio == "8":
-            def Geometria():
+            
                 while True:
+                    print("----Area----")
                     print("1. Area del rectangle")
                     print("2. Area del triangle")
                     print("3. Area del cercle")
@@ -226,6 +239,7 @@ def menu():
 
                     elif opcio == "4":
                         while True:
+                            print("----Pitagoras----")
                             print("1. Calcular la Hipotenusa")
                             print("2. Calcular el catet")
                             print("3. Calcular l'oposat")
@@ -234,8 +248,8 @@ def menu():
                             opcio = input("Escriu que vol fer: ")
 
                             if opcio == "1":
-                                catet = (input("Valor del catet 1: "))
-                                oposat = (input("Valor del oposat 2: "))
+                                catet = (input("Valor del catet: "))
+                                oposat = (input("Valor del oposat: "))
 
                                 catet = int(catet)
                                 oposat = int(oposat)
@@ -268,9 +282,7 @@ def menu():
 
                     elif opcio == "5":
                         break
-            Geometria()
+            
         elif opcio == "9":
             print("Sortir")
             break
-
-menu()
